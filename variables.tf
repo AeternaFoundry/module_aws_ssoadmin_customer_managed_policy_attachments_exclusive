@@ -9,6 +9,9 @@ Optional:
     - customer_managed_policy_reference (block):
         - name (required)
         - path (optional)
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -19,6 +22,10 @@ EOT
       name = string
       path = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

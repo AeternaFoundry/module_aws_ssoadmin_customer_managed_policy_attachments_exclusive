@@ -12,5 +12,13 @@ resource "aws_ssoadmin_customer_managed_policy_attachments_exclusive" "ssoadmin_
       path = customer_managed_policy_reference.value.path
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
+    }
+  }
 }
 
